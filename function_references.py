@@ -53,6 +53,6 @@ class CountIntensFunctionReferencesCommand(sublime_plugin.TextCommand):
 
         # display in a new tab/file
         output_view = self.view.window().new_file()
-        output_view.insert(edit, 0, out)
+        output_view.run_command("append", {"characters": out})
         output_view.set_line_endings("Unix")
         output_view.assign_syntax("Packages/Markdown/Markdown.sublime-syntax")
